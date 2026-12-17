@@ -620,6 +620,30 @@ class LibraryTests(unittest.TestCase):
                 w.endfield_recover.click()
                 recover.assert_called_once_with(w.saved['endfield']['executable'])
 
+    def test_open_upstream_offers_settings_for_missing_path(self):
+        with patch('ui.session.Session.history'), patch('ui.window.MainWindow.refresh_m9a_today'):
+            w = MainWindow(settings_path=self.root/'settings.json')
+        self.addCleanup(w.deleteLater)
+        self.addCleanup(w.upstream_pool.shutdown)
+        self.addCleanup(w.sequence.shutdown)
+        for session in w.sequence.sessions.values():
+            self.addCleanup(session.shutdown)
+        missing = str(self.root/'moved'/'MaaEnd.exe')
+        settings_before = w.settings_page.inputs['endfield'].text()
+        for path, expected in (('', '尚未配置'), (missing, missing)):
+            with self.subTest(path=path), patch.object(w, 'detail_message', return_value=bool(path)) as dialog, patch.object(
+                    upstream_gui, '_inspect_processes') as inspect, patch.object(upstream_gui, 'launch') as launch:
+                w.launch_upstreams['endfield'] = path
+                w.upstream_buttons['endfield'].click()
+                self.drain_review(lambda: w.upstream_pending)
+                inspect.assert_not_called()
+                launch.assert_not_called()
+                self.assertIn('终末地', dialog.call_args.args[2])
+                self.assertIn(expected, dialog.call_args.args[2])
+                self.assertEqual(dialog.call_args.kwargs['accept_text'], '前往设置')
+                self.assertEqual(w.stack.currentWidget() is w.settings_page, bool(path))
+                self.assertEqual(w.settings_page.inputs['endfield'].text(), settings_before)
+
     def test_overview_keeps_arknights_launch_only_and_has_endfield_details(self):
         settings_path = self.root / 'launch_only.json'
         for game, name in launch_only.EXES.items():

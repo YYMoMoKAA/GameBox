@@ -46,9 +46,17 @@ class Inspection:
     reason: str = ''
 
 
+class InvalidUpstreamPath(ValueError):
+    pass
+
+
+class MissingUpstreamExecutable(FileNotFoundError):
+    pass
+
+
 def _executable(game, configured):
     if not configured.strip() or not Path(configured).is_absolute():
-        raise ValueError('请先填写有效的上游绝对路径')
+        raise InvalidUpstreamPath('请先填写有效的上游绝对路径')
     source = Path(configured)
     if game == '1999':
         if source.name.casefold() not in M9A_GUI:
@@ -68,7 +76,7 @@ def _executable(game, configured):
         raise ValueError('未知的上游工具')
     target = target.parent.resolve() / target.name
     if not target.is_file():
-        raise FileNotFoundError(f'找不到上游图形界面 {target}')
+        raise MissingUpstreamExecutable(f'找不到上游图形界面 {target}')
     if target.resolve() != target:
         raise ValueError(f'图形界面入口指向其他文件 {target}')
     return target

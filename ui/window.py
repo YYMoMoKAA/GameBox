@@ -1010,7 +1010,7 @@ class MainWindow(QMainWindow):
             try:
                 result, error = future.result(), None
             except Exception as exc:
-                result, error = None, str(exc)
+                result, error = None, exc
             self.upstream_checked.emit(game, path, result, error)
 
         future.add_done_callback(done)
@@ -1142,10 +1142,21 @@ class MainWindow(QMainWindow):
         outcome = 'failed'
         try:
             tool = UPSTREAM_NAMES[game]
-            if error:
-                raise RuntimeError(error)
             if path != self._upstream_path(game):
                 raise RuntimeError('上游路径已变化，请重新点击打开')
+            if isinstance(error, (upstream_gui.InvalidUpstreamPath, upstream_gui.MissingUpstreamExecutable)):
+                message = '尚未配置上游位置' if not path.strip() else '当前上游位置不可用'
+                detail = f'{GAMES[game]} · {message}'
+                if path.strip():
+                    detail += f'\n当前配置　{path}\n{error}'
+                self._save_open_timing(outcome, error)
+                self.show_open_game_status(game, message + '，请前往设置', detail)
+                if self.detail_message(QMessageBox.Icon.Warning, '无法打开上游', detail + '\n请在设置中选择上游位置。',
+                                       confirm=True, accept_text='前往设置'):
+                    self.navigate('settings')
+                return
+            if error is not None:
+                raise RuntimeError(str(error))
             if result.pid:
                 if timing:
                     timing.mark('foreground_started')
