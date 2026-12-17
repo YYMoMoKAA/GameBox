@@ -4,6 +4,12 @@
 
 后续改动将在这里记录，目前没有待发布的功能改动。
 
+## 0.1.1（2026-12-17）
+
+- 点击「打开上游」时，如果还没配置路径，或入口文件已找不到，GameBox 会指出是哪款游戏，并提供「前往设置」。
+
+本版仅提供源码。
+
 ## 0.1.0（2026-12-17）
 
 首版仅提供源码，未包含 EXE、DeskBox 或上游程序。GameBox 自有源码采用 GPL-3.0-only，图标授权另见 [第三方说明](THIRD_PARTY_NOTICES.md)。[GameBox v0.1.0：Windows 多游戏自动日常与管理](https://github.com/YYMoMoKAA/GameBox/releases/tag/v0.1.0)
