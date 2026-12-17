@@ -1,0 +1,34 @@
+[2026-11-21 21:00:01.000][INF] 程序版本：v2.16.6-beta.1
+[2026-11-21 21:00:01.000][INF] 启动参数：内容=[[instance, default], [autostart, ], [quit-after-run, ]]
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=UI][op=StartTask] 用户操作：启动任务 | resource=官服, fixture
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] 准备执行任务队列：任务数量=6
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] [任务管线合并] 任务#1 名称=[启动游戏] 入口=[StartUp] 参数=[
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] [任务管线合并] 任务#2 名称=[收取荒原] 入口=[Wilderness] 参数=[
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] [任务管线合并] 任务#3 名称=[每日心相（意志解析）] 入口=[Psychube] 参数=[
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] [任务管线合并] 任务#4 名称=[活动代币刷取] 入口=[CombatActivity] 参数=[
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] [任务管线合并] 任务#5 名称=[银行购物] 入口=[Bank] 参数=[
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] [任务管线合并] 任务#6 名称=[领取奖励] 入口=[Awards] 参数=[
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] >>> 任务 启动任务开始（异步）。
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Monitor][op=MonitorLog] [Record] 欢迎：司辰 - 000000001
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Monitor][op=MonitorLog] 开始任务：启动游戏
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] >>> 任务 队列任务开始（异步）。
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] >>> 任务 队列任务完成（异步）。
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Monitor][op=MonitorLog] 开始任务：收取荒原
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] >>> 任务 队列任务开始（异步）。
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] >>> 任务 队列任务完成（异步）。
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Monitor][op=MonitorLog] 开始任务：每日心相（意志解析）
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] >>> 任务 队列任务开始（异步）。
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] >>> 任务 队列任务完成（异步）。
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Monitor][op=MonitorLog] 开始任务：活动代币刷取
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] >>> 任务 队列任务开始（异步）。
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Monitor][op=MonitorLog] [Record] 当前不在活动时间内，跳过当前任务
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] >>> 任务 队列任务完成（异步）。
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Monitor][op=MonitorLog] 开始任务：银行购物
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] >>> 任务 队列任务开始（异步）。
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] >>> 任务 队列任务完成（异步）。
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Monitor][op=MonitorLog] 开始任务：领取奖励
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] >>> 任务 队列任务开始（异步）。
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] >>> 任务 队列任务完成（异步）。
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=ExecuteTaskQueue] >>> 任务 启动任务完成（异步）。
+[2026-11-21 21:00:01.000][INF] [inst=配置 1/default][src=Worker][op=StopTask] 停止前状态：SUCCEEDED
+[2026-11-21 21:00:01.000][INF] 应用已关闭

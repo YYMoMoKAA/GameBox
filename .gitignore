@@ -1,0 +1,30 @@
+# Python 虚拟环境
+.venv/
+.venv-*/
+venv/
+env/
+
+# Python 缓存与字节码
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 临时文件和运行日志
+tmp/
+temp/
+*.tmp
+*.temp
+*.log
+logs/
+
+# 本地运行历史与临时配置；实际路径确定后补充
+runs/
+history.local.json
+config.local.json
+config.local.yaml
+config.local.yml
+.local/
+
+# 源代码、项目文档和示例配置应纳入版本管理

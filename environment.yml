@@ -1,0 +1,12 @@
+name: auto-game-two
+channels:
+  - defaults
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - PySide6==6.11.1
+      - PyYAML==6.0.3
+variables:
+  PYTHONNOUSERSITE: "1"
